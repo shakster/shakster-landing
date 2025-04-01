@@ -1,19 +1,759 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saad Ullah Buttar | Banking Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 4px solid #0f172a;
+        }
+        
+        .skill-bar {
+            width: 100%;
+            background-color: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 8px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+        }
+        
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="grid-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-opacity-80 backdrop-blur-md bg-slate-900/80 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold gradient-text">SB</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-slate-300 hover:gradient-text hover:font-medium px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#about" class="text-slate-300 hover:gradient-text hover:font-medium px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#experience" class="text-slate-300 hover:gradient-text hover:font-medium px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                        <a href="#skills" class="text-slate-300 hover:gradient-text hover:font-medium px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#contact" class="text-slate-300 hover:gradient-text hover:font-medium px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="mobile-menu-button p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-700 focus:outline-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="mobile-menu hidden md:hidden bg-slate-900">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#home" class="text-slate-300 hover:gradient-text block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="text-slate-300 hover:gradient-text block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#experience" class="text-slate-300 hover:gradient-text block px-3 py-2 rounded-md text-base font-medium">Experience</a>
+                <a href="#skills" class="text-slate-300 hover:gradient-text block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#contact" class="text-slate-300 hover:gradient-text block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-bold">
+                        <span class="gradient-text">Saad Ullah Buttar</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-slate-300">Senior Banking Professional & Financial Strategist</h2>
+                    <p class="text-lg text-slate-400 max-w-2xl">Driving financial excellence through innovative banking solutions with over a decade of experience in Pakistan's dynamic banking sector.</p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full font-medium hover:opacity-90 transition-all duration-300 flex items-center gap-2">
+                            <span>Get in Touch</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#experience" class="px-8 py-3 border border-slate-600 rounded-full font-medium hover:bg-slate-800 transition-all duration-300 flex items-center gap-2">
+                            <span>My Experience</span>
+                            <i class="fas fa-briefcase"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="pt-8">
+                        <p class="text-sm text-slate-400 mb-2">TRUSTED BY LEADING PAKISTANI FINANCIAL INSTITUTIONS</p>
+                        <div class="flex flex-wrap justify-center md:justify-start items-center gap-6">
+                            <img src="https://www.mcb.com.pk/PublishingImages/logo.png" alt="MCB Bank" class="h-8 opacity-80 hover:opacity-100 transition-opacity">
+                            <img src="https://www.hbl.com/assets/hbl-logo.svg" alt="HBL" class="h-8 opacity-80 hover:opacity-100 transition-opacity">
+                            <img src="https://www.ubl.com.pk/wp-content/uploads/2021/03/United-Bank-Limited.svg" alt="UBL" class="h-8 opacity-80 hover:opacity-100 transition-opacity">
+                            <img src="https://www.askari.com.pk/wp-content/uploads/2021/06/ABL-Logo-1.png" alt="Askari Bank" class="h-8 opacity-80 hover:opacity-100 transition-opacity">
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden neon-glow">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-400 to-purple-500 opacity-20 rounded-full"></div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cG9ydHJhaXQlMjBwYWtpc3RhbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Saad Ullah Buttar" class="w-full h-full object-cover" style="filter: grayscale(100%) contrast(120%)">
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-slate-800 rounded-xl p-4 shadow-lg hover-glow">
+                        <div class="flex items-center gap-2">
+                            <div class="text-green-400 text-2xl">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Certified</p>
+                                <p class="font-semibold text-sm">Chartered Banker</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="gradient-text">About Me</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold">I Transform Banking Challenges into Growth Opportunities</h3>
+                    <p class="text-slate-400 leading-relaxed">With over 12 years of progressive experience in Pakistan's banking sector, I specialize in retail banking, corporate financial solutions, and digital transformation initiatives that drive customer satisfaction and operational efficiency.</p>
+                    <p class="text-slate-400 leading-relaxed">My expertise spans branch management, credit analysis, risk assessment, and financial product development. I'm passionate about implementing customer-centric approaches while maintaining strong regulatory compliance.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="text-blue-400 mt-1">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Education</h4>
+                                <p class="text-sm text-slate-400">MBA in Banking & Finance<br>Lahore University of Management Sciences</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="text-blue-400 mt-1">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Languages</h4>
+                                <p class="text-sm text-slate-400">English, Urdu, Punjabi</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <a href="#" class="inline-flex items-center px-6 py-3 border border-slate-600 rounded-full font-medium hover:bg-slate-800 transition-all duration-300">
+                            <i class="fas fa-download mr-2"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div class="card-glass rounded-2xl p-8 space-y-6">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-semibold">Banking Specializations</h3>
+                            <div class="text-blue-400 text-2xl">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-blue-500 bg-opacity-20 p-3 rounded-lg text-blue-400">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Retail & Consumer Banking</h4>
+                                    <p class="text-sm text-slate-400">Developing innovative retail banking products and customer acquisition strategies.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-indigo-500 bg-opacity-20 p-3 rounded-lg text-indigo-400">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Corporate Banking</h4>
+                                    <p class="text-sm text-slate-400">Structuring complex financial solutions for corporate clients and SMEs.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-purple-500 bg-opacity-20 p-3 rounded-lg text-purple-400">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Digital Transformation</h4>
+                                    <p class="text-sm text-slate-400">Leading digital banking initiatives to enhance customer experience.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-pink-500 bg-opacity-20 p-3 rounded-lg text-pink-400">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Risk Management</h4>
+                                    <p class="text-sm text-slate-400">Implementing robust risk assessment frameworks and compliance procedures.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-slate-900 bg-opacity-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="gradient-text">Professional Experience</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 mx-auto"></div>
+            </div>
+            
+            <div class="relative">
+                <div class="absolute left-8 md:left-1/2 h-full w-0.5 bg-slate-700"></div>
+                
+                <div class="space-y-12">
+                    <!-- Job 1 -->
+                    <div class="relative md:flex justify-between items-center">
+                        <div class="md:w-5/12 md:pr-12 text-right mb-8 md:mb-0">
+                            <h3 class="text-xl font-semibold mb-1">Branch Manager</h3>
+                            <p class="text-blue-400 mb-1">MCB Bank Limited</p>
+                            <p class="text-sm text-slate-400">2019 - Present | Lahore</p>
+                        </div>
+                        <div class="hidden md:flex justify-center items-center w-16 h-16 rounded-full bg-slate-800 border-4 border-slate-900 mx-auto">
+                            <img src="https://www.mcb.com.pk/PublishingImages/logo.png" alt="MCB Bank" class="h-8">
+                        </div>
+                        <div class="timeline-item md:w-5/12 md:pl-12 pt-1 relative pl-12 md:pl-0">
+                            <div class="card-glass p-6 rounded-xl">
+                                <p class="text-slate-400">Leading a high-performing team of 25+ banking professionals at one of MCB's flagship branches with assets under management exceeding PKR 2.5 billion.</p>
+                                <ul class="mt-4 space-y-2 text-sm text-slate-400">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Increased deposit base by 32% year-over-year through strategic initiatives</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Implemented digital onboarding system reducing customer wait times by 65%</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Recognized as Top Performing Branch in Central Region for 2 consecutive years</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job 2 -->
+                    <div class="relative md:flex justify-between items-center flex-row-reverse">
+                        <div class="md:w-5/12 md:pl-12 mb-8 md:mb-0">
+                            <h3 class="text-xl font-semibold mb-1">Senior Relationship Manager</h3>
+                            <p class="text-blue-400 mb-1">Habib Bank Limited (HBL)</p>
+                            <p class="text-sm text-slate-400">2015 - 2019 | Islamabad</p>
+                        </div>
+                        <div class="hidden md:flex justify-center items-center w-16 h-16 rounded-full bg-slate-800 border-4 border-slate-900 mx-auto">
+                            <img src="https://www.hbl.com/assets/hbl-logo.svg" alt="HBL" class="h-8">
+                        </div>
+                        <div class="timeline-item md:w-5/12 md:pr-12 pt-1 relative pl-12 md:pl-0">
+                            <div class="card-glass p-6 rounded-xl">
+                                <p class="text-slate-400">Managed a portfolio of 85+ corporate clients with aggregate credit exposure of PKR 5.8 billion while ensuring compliance with SBP regulations.</p>
+                                <ul class="mt-4 space-y-2 text-sm text-slate-400">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Structured complex financing solutions for infrastructure projects</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Developed SME financing products leading to 28% portfolio growth</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Maintained NPL ratio below 1.3% in challenging economic environment</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job 3 -->
+                    <div class="relative md:flex justify-between items-center">
+                        <div class="md:w-5/12 md:pr-12 text-right mb-8 md:mb-0">
+                            <h3 class="text-xl font-semibold mb-1">Credit Analyst</h3>
+                            <p class="text-blue-400 mb-1">United Bank Limited (UBL)</p>
+                            <p class="text-sm text-slate-400">2011 - 2015 | Karachi</p>
+                        </div>
+                        <div class="hidden md:flex justify-center items-center w-16 h-16 rounded-full bg-slate-800 border-4 border-slate-900 mx-auto">
+                            <img src="https://www.ubl.com.pk/wp-content/uploads/2021/03/United-Bank-Limited.svg" alt="UBL" class="h-8">
+                        </div>
+                        <div class="timeline-item md:w-5/12 md:pl-12 pt-1 relative pl-12 md:pl-0">
+                            <div class="card-glass p-6 rounded-xl">
+                                <p class="text-slate-400">Conducted comprehensive credit risk assessments for corporate clients across manufacturing, textiles, and trading sectors with aggregate exposure up to PKR 3.2 billion.</p>
+                                <ul class="mt-4 space-y-2 text-sm text-slate-400">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Developed predictive risk models improving credit decision accuracy by 22%</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Lead analyst on restructuring of distressed accounts worth PKR 850 million</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Recognized with UBL Excellence Award for Risk Management in 2014</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job 4 -->
+                    <div class="relative md:flex justify-between items-center flex-row-reverse">
+                        <div class="md:w-5/12 md:pl-12 mb-8 md:mb-0">
+                            <h3 class="text-xl font-semibold mb-1">Management Trainee</h3>
+                            <p class="text-blue-400 mb-1">Askari Bank Limited</p>
+                            <p class="text-sm text-slate-400">2009 - 2011 | Multan</p>
+                        </div>
+                        <div class="hidden md:flex justify-center items-center w-16 h-16 rounded-full bg-slate-800 border-4 border-slate-900 mx-auto">
+                            <img src="https://www.askari.com.pk/wp-content/uploads/2021/06/ABL-Logo-1.png" alt="Askari Bank" class="h-8">
+                        </div>
+                        <div class="timeline-item md:w-5/12 md:pr-12 pt-1 relative pl-12 md:pl-0">
+                            <div class="card-glass p-6 rounded-xl">
+                                <p class="text-slate-400">Completed rotational training program across retail banking, operations, credit, and treasury functions, gaining comprehensive understanding of banking operations.</p>
+                                <ul class="mt-4 space-y-2 text-sm text-slate-400">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Developed customer retention program implemented bank-wide</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Assisted in digital transformation of branch operations</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-400 mt-1 mr-2"></i>
+                                        <span>Top performer in batch of 35 management trainees</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="gradient-text">Professional Skills</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Banking Expertise</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Retail Banking Management</span>
+                                <span class="text-blue-400">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Corporate Credit Analysis</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Risk Management</span>
+                                <span class="text-blue-400">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Financial Product Development</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">SBP Compliance</span>
+                                <span class="text-blue-400">93%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 93%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Technical & Management Skills</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Team Leadership</span>
+                                <span class="text-blue-400">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Digital Banking Platforms</span>
+                                <span class="text-blue-400">87%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Data Analysis & Reporting</span>
+                                <span class="text-blue-400">84%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 84%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Customer Relationship Management</span>
+                                <span class="text-blue-400">94%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Strategic Planning</span>
+                                <span class="text-blue-400">89%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 89%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Professional Certifications</h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card-glass p-6 rounded-xl hover-glow">
+                        <div class="text-blue-400 text-4xl mb-4">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Certified Islamic Banker (CIB)</h4>
+                        <p class="text-sm text-slate-400">Institute of Islamic Banking - 2018</p>
+                    </div>
+                    
+                    <div class="card-glass p-6 rounded-xl hover-glow">
+                        <div class="text-indigo-400 text-4xl mb-4">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Certified Credit Professional (CCP)</h4>
+                        <p class="text-sm text-slate-400">Pakistan Institute of Banking - 2016</p>
+                    </div>
+                    
+                    <div class="card-glass p-6 rounded-xl hover-glow">
+                        <div class="text-purple-400 text-4xl mb-4">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Certified Risk Manager (CRM)</h4>
+                        <p class="text-sm text-slate-400">Risk Management Association - 2014</p>
+                    </div>
+                    
+                    <div class="card-glass p-6 rounded-xl hover-glow">
+                        <div class="text-pink-400 text-4xl mb-4">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Digital Banking Specialist</h4>
+                        <p class="text-sm text-slate-400">State Bank of Pakistan - 2020</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900 bg-opacity-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="gradient-text">Get In Touch</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-semibold">Let's Discuss Your Banking Needs</h3>
+                    <p class="text-slate-400">Whether you're seeking financial consultancy, exploring career opportunities, or looking to discuss banking innovations, I'd be delighted to connect with you.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-500 bg-opacity-20 p-3 rounded-lg text-blue-400 mt-1">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <p class="text-slate-400">saad.buttar@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-indigo-500 bg-opacity-20 p-3 rounded-lg text-indigo-400 mt-1">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Phone</h4>
+                                <p class="text-slate-400">+92 300 1234567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-purple-500 bg-opacity-20 p-3 rounded-lg text-purple-400 mt-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Location</h4>
+                                <p class="text-slate-400">Lahore, Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-500 transition-all flex items-center justify-center text-lg">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-400 transition-all flex items-center justify-center text-lg">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-pink-500 transition-all flex items-center justify-center text-lg">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="card-glass p-8 rounded-2xl space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-500" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-500" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-500" placeholder="Banking Consultation">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-500" placeholder="Your message..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg font-semibold hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h2 class="text-2xl font-bold gradient-text mb-2">Saad Ullah Buttar</h2>
+                    <p class="text-slate-400">Senior Banking Professional</p>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-end space-y-2">
+                    <div class="flex space-x-6">
+                        <a href="#home" class="text-slate-400 hover:text-white transition-colors">Home</a>
+                        <a href="#about" class="text-slate-400 hover:text-white transition-colors">About</a>
+                        <a href="#experience" class="text-slate-400 hover:text-white transition-colors">Experience</a>
+                        <a href="#contact" class="text-slate-400 hover:text-white transition-colors">Contact</a>
+                    </div>
+                    <p class="text-sm text-slate-500">© 2023 Saad Ullah Buttar. All rights reserved.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-slate-800">
+                <p class="text-center text-slate-500 text-sm">
+                    "Banking is not just about money; it's about people and relationships." - Walter Wriston
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-blue-400 shadow-lg hover:bg-blue-500 hover:text-white transition-all duration-300 hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Show/hide back to top button
+        window.addEventListener('scroll', () => {
+            const backToTopButton = document.getElementById('back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        // Back to top functionality
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Form submission
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! I will get back to you soon.');
+                form.reset();
+            });
+        }
+    </script>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - <a href="https://enzostvs-deepsite.hf.space?remix=hamadali/saad3" style="color: #fff;text-decoration: underline;" target="_blank" >🧬 Remix</a></p></body>
 </html>
