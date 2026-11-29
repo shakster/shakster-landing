@@ -1,0 +1,24 @@
+{
+  "name": "shakster-landing",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shakster/shakster-landing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shakster/shakster-landing/issues"
+  },
+  "homepage": "https://github.com/shakster/shakster-landing#readme",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}
