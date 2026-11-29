@@ -4,3 +4,7 @@ images/
 *.backup
 index copy.html
 index-bak*.html
+
+node_modules/
+.wrangler/
+.dev.vars
