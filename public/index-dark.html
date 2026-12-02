@@ -896,32 +896,41 @@
                 <div class="holographic-card">
                     <div class="card-glass p-8 rounded-2xl neon-box">
                         <h3 class="text-2xl font-bold tech-font mb-6 gradient-text">SEND A MESSAGE</h3>
-                        <form class="space-y-6">
+                        <form id="contact-form" action="/api/contact" method="POST" class="space-y-6">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
                                     <label for="name" class="block text-sm font-bold mb-2 tech-font">YOUR NAME</label>
-                                    <input type="text" id="name" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="Enter your name">
+                                    <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="Enter your name">
                                 </div>
                                 <div>
                                     <label for="email" class="block text-sm font-bold mb-2 tech-font">YOUR EMAIL</label>
-                                    <input type="email" id="email" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="you@example.com">
+                                    <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="you@example.com">
                                 </div>
                             </div>
 
                             <div>
                                 <label for="subject" class="block text-sm font-bold mb-2 tech-font">SUBJECT</label>
-                                <input type="text" id="subject" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="What's this about?">
+                                <input type="text" id="subject" name="subject" maxlength="150" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="What's this about?">
                             </div>
 
                             <div>
                                 <label for="message" class="block text-sm font-bold mb-2 tech-font">MESSAGE</label>
-                                <textarea id="message" rows="4" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="Your message..."></textarea>
+                                <textarea id="message" name="message" rows="4" required minlength="10" maxlength="5000" class="w-full px-5 py-4 bg-dark-bg border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-blue focus:border-transparent placeholder-slate-500 tech-font neon-box" placeholder="Your message..."></textarea>
                             </div>
 
-                            <button type="submit" class="w-full px-6 py-5 bg-gradient-to-r from-neon-blue to-neon-purple rounded-lg font-bold hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-3 tech-font neon-box hover-glow">
+                            <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+                                <label for="website">Leave this field empty</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXS31Ka4WCL3pX9" data-theme="dark"></div>
+
+                            <button type="submit" id="contact-submit" class="disabled:opacity-60 disabled:cursor-not-allowed w-full px-6 py-5 bg-gradient-to-r from-neon-blue to-neon-purple rounded-lg font-bold hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-3 tech-font neon-box hover-glow">
                                 <span>SEND MESSAGE</span>
                                 <i class="fas fa-paper-plane"></i>
                             </button>
+
+                            <p id="contact-status" role="status" aria-live="polite" class="text-sm font-bold tech-font hidden"></p>
                         </form>
                     </div>
                 </div>
@@ -1007,32 +1016,6 @@
             });
         });
         
-        // Form submission
-        const form = document.querySelector('form');
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                
-                // Create futuristic alert
-                const alertDiv = document.createElement('div');
-                alertDiv.className = 'fixed top-10 left-1/2 transform -translate-x-1/2 z-50';
-                alertDiv.innerHTML = `
-                    <div class="bg-dark-bg border border-neon-green text-neon-green px-6 py-4 rounded-lg tech-font neon-box flex items-center">
-                        <i class="fas fa-check-circle mr-3"></i>
-                        <span>NEURAL TRANSMISSION INITIATED - QUANTUM LINK ESTABLISHED</span>
-                    </div>
-                `;
-                document.body.appendChild(alertDiv);
-                
-                // Remove after some time
-                setTimeout(() => {
-                    alertDiv.remove();
-                }, 5000);
-                
-                form.reset();
-            });
-        }
-        
         // Lightweight binary rain effect
         function createBinaryRain() {
             const container = document.getElementById('binaryRain');
@@ -1064,5 +1047,7 @@
             });
         }
     </script>
-<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - <a href="https://enzostvs-deepsite.hf.space?remix=hamadali/saad3" style="color: #fff;text-decoration: underline;" target="_blank" >🧬 Remix</a></p></body>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - <a href="https://enzostvs-deepsite.hf.space?remix=hamadali/saad3" style="color: #fff;text-decoration: underline;" target="_blank" >🧬 Remix</a></p><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/contact.js" defer></script>
+</body>
 </html>
