@@ -897,30 +897,6 @@
             });
         });
 
-        // Form submission
-        const form = document.querySelector('form');
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-
-                const alertDiv = document.createElement('div');
-                alertDiv.className = 'fixed top-24 left-1/2 transform -translate-x-1/2 z-50';
-                alertDiv.innerHTML = `
-                    <div class="bg-white border border-emerald-200 text-emerald-700 px-6 py-4 rounded-md shadow-lg flex items-center">
-                        <i class="fas fa-check-circle mr-3"></i>
-                        <span>Thank you — your message has been sent.</span>
-                    </div>
-                `;
-                document.body.appendChild(alertDiv);
-
-                setTimeout(() => {
-                    alertDiv.remove();
-                }, 5000);
-
-                form.reset();
-            });
-        }
-
         // Edition switch: slide the knob, then load the other page
         const modeSwitch = document.querySelector('.mode-switch');
         if (modeSwitch) {
