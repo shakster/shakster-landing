@@ -186,6 +186,16 @@ async function verifyTurnstile(token, ip, secret) {
       body,
     });
     const outcome = await res.json();
+    if (outcome.success !== true) {
+      // Cloudflare's reason codes (no secrets in here), e.g. invalid-input-secret,
+      // invalid-input-response, timeout-or-duplicate. Visible via `npx wrangler tail`
+      // or the Worker's Logs tab in the dashboard.
+      console.error("Turnstile rejected token:", JSON.stringify({
+        codes: outcome["error-codes"] || [],
+        hostname: outcome.hostname || null,
+        tokenLength: token.length,
+      }));
+    }
     return outcome.success === true;
   } catch (err) {
     console.error("Turnstile verification error:", err?.message || "unknown");
